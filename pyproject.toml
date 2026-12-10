@@ -1,14 +1,13 @@
 [build-system]
 requires = [
-    "setuptools>=67.6.0",
-    "wheel>=0.40.0"
+    "uv_build>=0.13.5,<0.14.0",
 ]
-build-backend = "setuptools.build_meta"
+build-backend = "uv_build"
 
 [project]
 name = "pyats-genie-command-parse"
-dynamic = ["readme"]
-version = "1.4.9"
+readme = "README.md"
+version = "1.4.10"
 requires-python = ">=3.11"
 description = "Run genie parsers directly."
 keywords = [
@@ -47,8 +46,8 @@ classifiers = [
 ]
 
 dependencies = [
-    "genie==26.10",
-    "pyats==26.10",
+    "genie==26.11",
+    "pyats==26.11",
 ]
 
 [dependency-groups]
@@ -66,20 +65,9 @@ Documentation = "https://pyats-genie-command-parse.readthedocs.io/en/latest/"
 Source = "https://github.com/btr1975/pyats-genie-command-parse"
 Tracker = "https://github.com/btr1975/pyats-genie-command-parse/issues"
 
-[tool.setuptools.packages.find]
-include = [
-    "pyats_genie_command_parse*",
-]
-
-# Add or remove file extensions to include the data
-[tool.setuptools.package-data]
-"*" = ["*.txt", "*.rst"]
-
-[tool.setuptools]
-zip-safe = false
-
-[tool.setuptools.dynamic]
-readme = {file = "README.md", content-type = "text/markdown"}
+[tool.uv.build-backend]
+module-root = ""
+module-name = "pyats_genie_command_parse"
 
 [tool.pytest.ini_options]
 addopts = "--strict-markers"

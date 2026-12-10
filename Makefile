@@ -1,6 +1,6 @@
 # Makefile for project needs
 # Author: Ben Trachtenberg
-# Version: 1.0.3
+# Version: 1.0.4
 #
 
 .PHONY: info all build coverage format pylint pytest check-security pip-export pdf
@@ -37,7 +37,7 @@ pytest:
 	@uv run pytest --cov -vvv
 
 check-security:
-	@uv run bandit -c pyproject.toml -r .
+	@uv run bandit -c pyproject.toml -r pyats_genie_command_parse/
 
 pip-export:
 	@uv export --no-dev --no-emit-project --no-editable > requirements.txt
